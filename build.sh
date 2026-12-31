@@ -12,7 +12,7 @@ cat > "$app/Contents/Info.plist" <<PLIST
 <key>CFBundleExecutable</key><string>Slip</string>
 <key>CFBundleIdentifier</key><string>studio.jmv.Slip.session105</string>
 <key>CFBundleName</key><string>V10.5 SLIP</string>
-<key>CFBundleShortVersionString</key><string>10.5</string>
+<key>CFBundleShortVersionString</key><string>10.5.1</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>NSHighResolutionCapable</key><true/>

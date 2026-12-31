@@ -104,6 +104,28 @@ import Foundation
     fingerRail.input(pts(),0.76);fingerRail.update(0.16)
     fingerRail.input(pts(),0.92);fingerRail.input(pts(0.5,0.5,0.7,0.28),0.98)
     precondition(fingerRail.air>0 && fingerRail.flight.origin==Balance.top)
+    // Riding on the ground into a rail must turn the board back, never hold it there.
+    for id in 0...3 {
+        func keepsRolling(_ start:Ride,_ name:String){
+            var a=start
+            for _ in 0..<7 {
+                let x=a.x,z=a.z
+                var far=0.0
+                for _ in 0..<180 {a.update(1.0/60);far=max(far,hypot(a.x-x,a.z-z))}
+                precondition(far>0.5,"stuck in park \(id), \(name)")
+            }
+        }
+        keepsRolling(openPark(id),"straight from the start")
+        for f in openPark(id).arena!.features where f.kind == .rail {
+            for i in 0..<16 {
+                var a=openPark(id)
+                a.bearing=Double(i)*Double.pi/8
+                a.x=f.x-(f.length/2+1.5)*sin(a.bearing);a.z=f.z-(f.length/2+1.5)*cos(a.bearing)
+                keepsRolling(a,"rail at \(f.x) \(f.z) from \(i*45/2) degrees")
+            }
+        }
+    }
+    print("PASS no rail traps the board, 16 directions at every rail and straight from every start")
     print("PASS four arenas, all ramps, wheels, full turns, rail both directions, angled and twist slides, flick pop-outs")
     func pulses(_ id:Int)->[Pulse]{
         var engine=FeedbackEngine(),a=openPark(id),out=[Pulse]()

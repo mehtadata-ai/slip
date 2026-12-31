@@ -125,7 +125,11 @@ extension Ride {
                 }
                 if ignoredRail==i {continue}
                 if abs(q.side)<0.15 && clearance<Balance.top && (air==0 || flight.vertical>0) {
-                    if air>0 {flight.impact=true} else {crashObstacle()}
+                    let was=f.local(fromX,fromZ)
+                    if air>0 {flight.impact=true}
+                    else if abs(was.side)>=0.15 || abs(was.along)>f.length/2 {
+                        x=fromX;z=fromZ;crashObstacle();bearing += .pi
+                    }
                     continue
                 }
                 guard abs(q.side)<(manual ? 0.16:0.30),air>0,flight.vertical<0,

@@ -1,6 +1,8 @@
-# Slip 10 • Gameplay playtest
+# Slip
 
-Open Slip10.app on an Apple silicon Mac running macOS 14 or newer. This build has temporary free-roam geometry and the previous menus. The linear course diagram and location art in the menus do not yet represent the new parks.
+Fingerboard skateboarding on your Mac trackpad. You need an Apple silicon Mac (M1 or newer) with macOS 14 or later and a trackpad.
+
+[Download Slip for Mac](https://github.com/mehtadata-ai/slip/releases/latest/download/Slip.dmg), open it and drag V10.5 SLIP to Applications. The app is not notarised by Apple, so macOS blocks it the first time. Open System Settings > Privacy & Security, scroll down and choose Open Anyway.
 
 ## Try a line
 
@@ -8,7 +10,7 @@ Open Slip10.app on an Apple silicon Mac running macOS 14 or newer. This build ha
 2. Lift your fingers and place two down at your natural angle. Hold a small shift to curve around. Neutral goes straight. Lift to coast to a stop. Tap a third finger to push or press G.
 3. Ride straight over the first orange ramp. Flick the front finger sideways after takeoff. Approach the centre rail and ollie at the mint stripes. Go straight for a 50-50 or press I before landing to try a boardslide. You can also approach diagonally or twist both fingers on descent.
 4. Balance for a metre. Flick outward along the tail to pop off and then flick across for a flip. Press Space for a keyboard pop. Land with both fingers back. Try the same rail from the opposite end.
-5. Find three orange wheels near the perimeter. Progress saves by location in Free Skate. Score Attack resets the wheels and runs for one minute. Try Cold Store for wood and Ninth & Canal for paving. H toggles haptics. There is no audio.
+5. Find three orange wheels near the perimeter. Progress saves by location in Free Skate. Score Attack resets the wheels and runs for one minute. Try Cold Store for wood and Ninth & Canal for paving. H toggles haptics and 0 mutes the sound.
 6. B opens the trick book, D shows tracking, Escape pauses, and R restarts. U switches between park and street. Skate School and Time Trial retain their lane layouts.
 
 ## Trackpad
@@ -74,7 +76,7 @@ For keyboard testing, Up rolls straight, Left and Right hold a carve and Down co
 
 ## Building from source
 
-Run bash build.sh from the Slip10 source folder with Xcode installed. The merged game uses Slip.swift, Park.swift, UI, Visuals and the gameplay files. The script tests gameplay, compiles the game, embeds the assets and signs the local build. The playtest zip already contains the built app. The board choices change appearance only.
+Run `bash build.sh` from this folder with Xcode or its Command Line Tools installed. The merged game uses Slip.swift, Park.swift, UI, Visuals and the gameplay files. The script tests gameplay, compiles the game, embeds the assets and signs the local build. The download above already contains the built app. The board choices change appearance only.
 
 ## Charge and Focus
 
