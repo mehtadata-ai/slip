@@ -1,0 +1,6 @@
+.DS_Store
+# Build output: run build.sh to recreate
+work/
+*.app/
+*.zip
+*.dmg
